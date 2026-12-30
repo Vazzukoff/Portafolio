@@ -1,69 +1,40 @@
-# React + TypeScript + Vite
+# Portafolio de Sebastián Vallejo
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Página para dueños de negocios de cualquier rubro. Está hecha con Next.js, React, TypeScript y Tailwind CSS, y es
+100 % estática: no tiene servidor ni base de datos.
 
-Currently, two official plugins are available:
+## Comandos
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+| Comando           | Para qué sirve                                               |
+| ----------------- | ------------------------------------------------------------ |
+| `npm install`     | Instala lo necesario (solo la primera vez)                   |
+| `npm run dev`     | Abre la página en http://localhost:3000 mientras la editas   |
+| `npm run build`   | Genera la página final en `out/`                             |
+| `npm run preview` | Muestra lo generado en `out/` en http://localhost:4173       |
+| `npm run check`   | Revisa tipos y estilo del código                             |
 
-## Expanding the ESLint configuration
+## Dónde se cambia cada cosa
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+| Quiero cambiar…                                  | Archivo                          |
+| ------------------------------------------------ | -------------------------------- |
+| Cualquier texto de la página                     | `content/general.ts`             |
+| Teléfono, correo o dirección de la página        | `content/site.ts`                |
+| Los rubros del celular de muestra                | `content/trades.ts`              |
+| Los dibujos de cada rubro                        | `components/trade-art.tsx`       |
+| Colores y letras                                 | `app/globals.css`                |
+| Capturas de los clientes                         | `public/images/casos/`           |
+| Imagen que sale al compartir el enlace           | `app/opengraph-image.png`        |
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Los datos para Google y los asistentes de IA (`lib/structured-data.ts`) salen de esos mismos textos.
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+Cuando tengas dominio propio, cambia `url` en `content/site.ts`: se actualizan solos el enlace principal, el mapa del
+sitio y los datos estructurados.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## Volver a enfocarla en restaurantes
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+1. Copia `content/general.ts` como `content/restaurantes.ts` y cambia los textos.
+2. En esa copia, pon `defaultTrade: "restaurante"`.
+3. En `content/index.ts`, importa la nueva copia en lugar de `general`.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+La versión anterior para restaurantes está completa en la rama `restaurantes`, que no se publica. Para abrirla:
+`git switch restaurantes`, `npm install` y `npm run dev`.

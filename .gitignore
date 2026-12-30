@@ -13,6 +13,11 @@ node_modules
 # Build outputs
 dist
 dist-ssr
+.next
+out
+.vite
+next-env.d.ts
+*.tsbuildinfo
 
 # Local env files
 *.local
@@ -32,3 +37,6 @@ pnpm-lock.yaml
 *.njsproj
 *.sln
 *.sw?
+
+# Copia local de la versión de restaurantes (vive en la rama restaurantes)
+/versiones
