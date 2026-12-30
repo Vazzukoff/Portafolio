@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maqueta · Rediseño del portafolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Inter:wght@400..700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            crema: '#FFF8F1',
+            arena: '#FBEBDD',
+            espresso: '#2A1E17',
+            cafe: '#6B5446',
+            borde: '#EEDCCB',
+            terracota: { DEFAULT: '#C2410C', oscuro: '#9A3412', suave: '#FDE6D6' },
+            ambar: '#F59E0B',
+            salvia: { DEFAULT: '#3F7D58', suave: '#E3F0E7' },
+          },
+          fontFamily: {
+            title: ['Fraunces', 'Georgia', 'serif'],
+            body: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            calida: '0 30px 70px -30px rgba(124, 45, 18, 0.35)',
+            suave: '0 10px 30px -18px rgba(124, 45, 18, 0.35)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { background: #FFF8F1; color: #2A1E17; font-family: 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3 { font-optical-sizing: auto; }
+    h1 em, h2 em { font-style: italic; color: #C2410C; }
+    .bg-espresso h2 em { color: #FBBF77; }
+    /* Textos pendientes de confirmar */
+    .tbd { background: #FEF3C7; color: #92400E; border: 1px dashed #F59E0B; border-radius: 6px; padding: 0 .35em; font-style: normal; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+    /* Platos ilustrados: comida al centro, borde de plato blanco */
+    .plate { border-radius: 9999px; background:
+      radial-gradient(circle at 42% 40%, var(--f2) 0 17%, transparent 18%),
+      radial-gradient(circle at 60% 58%, var(--f2) 0 11%, transparent 12%),
+      radial-gradient(circle, var(--f1) 0 45%, #FFFFFF 46% 64%, #F1E2D2 65% 100%);
+      box-shadow: inset 0 -3px 6px rgba(0,0,0,.06), 0 6px 14px -8px rgba(124,45,18,.45); }
+    .btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; border-radius: 9999px; background: #C2410C; color: #fff; font-weight: 600; padding: .95rem 1.6rem; box-shadow: 0 14px 30px -14px rgba(194,65,12,.8); transition: background .25s, transform .25s, box-shadow .25s; }
+    .btn-primary:hover { background: #9A3412; transform: translateY(-2px); box-shadow: 0 20px 36px -16px rgba(194,65,12,.9); }
+    .btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border-radius: 9999px; border: 1px solid #EEDCCB; background: rgba(255,255,255,.7); color: #2A1E17; font-weight: 600; padding: .95rem 1.5rem; transition: border-color .25s, background .25s; }
+    .btn-secondary:hover { border-color: #C2410C; background: #fff; }
+    .card { border-radius: 1.5rem; border: 1px solid #EEDCCB; background: #fff; box-shadow: 0 10px 30px -18px rgba(124,45,18,.35); }
+    .eyebrow { display: inline-flex; align-items: center; gap: .5rem; font-size: .8rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #C2410C; }
+    .eyebrow::before { content: ''; width: 1.5rem; height: 2px; border-radius: 2px; background: currentColor; }
+    details summary::-webkit-details-marker { display: none; }
+    details[open] .chev { transform: rotate(45deg); }
+    .situacion[aria-pressed="true"] { background: #FBBF77; color: #2A1E17; border-color: #FBBF77; }
+    :focus-visible { outline: 2px solid #C2410C; outline-offset: 3px; border-radius: 6px; }
+  </style>
+</head>
+<body class="pb-20 md:pb-0">
+
+  <!-- Iconos reutilizables -->
+  <svg width="0" height="0" class="absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-chat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.25c4.97 0 9-3.694 9-8.25s-4.03-8.25-9-8.25S3 7.444 3 12c0 2.104.859 4.023 2.273 5.48.432.447.74 1.04.586 1.641a4.483 4.483 0 01-.923 1.785A5.969 5.969 0 006 21c1.282 0 2.47-.402 3.445-1.087.81.22 1.668.337 2.555.337z"/></g></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></g></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.75l6 6 9-13.5"/></g></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4.5v15m7.5-7.5h-15"/></g></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></g></symbol>
+      <symbol id="i-card" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z"/></g></symbol>
+      <symbol id="i-edit" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10"/></g></symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></g></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></g></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></g></symbol>
+      <symbol id="i-photo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25z"/></g></symbol>
+      <symbol id="i-bag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z"/></g></symbol>
+      <symbol id="i-receipt" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14.25l6-6m4.5-3.493V21.75l-3.75-1.5-3.75 1.5-3.75-1.5-3.75 1.5V4.757c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0111.186 0c1.1.128 1.907 1.077 1.907 2.185zM9.75 9h.008v.008H9.75V9zm4.5 4.5h.008v.008h-.008V13.5z"/></g></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></g></symbol>
+    </defs>
+  </svg>
+
+  <!-- Aviso de maqueta (no va en la web final) -->
+  <div class="bg-espresso px-4 py-2 text-center text-xs text-crema/90 sm:text-sm">
+    Maqueta de diseño · Lo resaltado <span class="tbd">así</span> está pendiente de confirmar
+  </div>
+
+  <!-- 0 · Menú -->
+  <header class="sticky top-0 z-40 border-b border-borde/70 bg-crema/85 backdrop-blur-md">
+    <nav class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 md:px-8" aria-label="Principal">
+      <a href="#inicio" class="flex items-center gap-2.5">
+        <span class="grid size-9 place-items-center rounded-xl bg-terracota font-title text-lg font-semibold text-white">S</span>
+        <span class="leading-tight">
+          <span class="block font-title text-[1.05rem] font-semibold">Sebastián Vallejo</span>
+          <span class="block text-xs text-cafe">Webs para restaurantes</span>
+        </span>
+      </a>
+      <ul class="hidden items-center gap-7 text-sm font-medium text-cafe lg:flex">
+        <li><a class="hover:text-terracota" href="#beneficios">Beneficios</a></li>
+        <li><a class="hover:text-terracota" href="#ejemplo">Ejemplo</a></li>
+        <li><a class="hover:text-terracota" href="#proceso">Cómo trabajo</a></li>
+        <li><a class="hover:text-terracota" href="#preguntas">Preguntas</a></li>
+      </ul>
+      <a href="#contacto" class="hidden rounded-full bg-terracota px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-terracota-oscuro sm:inline-flex">Diagnóstico gratis</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1 · Hero -->
+    <section id="inicio" class="relative overflow-hidden">
+      <div aria-hidden="true" class="pointer-events-none absolute -right-40 -top-40 size-[560px] rounded-full" style="background: radial-gradient(circle, rgba(245,158,11,.22), transparent 65%)"></div>
+      <div aria-hidden="true" class="pointer-events-none absolute -left-40 top-1/2 size-[480px] rounded-full" style="background: radial-gradient(circle, rgba(194,65,12,.12), transparent 65%)"></div>
+
+      <div class="relative mx-auto grid max-w-6xl items-center gap-16 px-4 pb-20 pt-12 md:px-8 lg:grid-cols-[1.15fr_.85fr] lg:pb-28 lg:pt-20">
+        <div>
+          <p class="inline-flex items-center gap-2 rounded-full border border-borde bg-white/80 px-3.5 py-1.5 text-sm font-medium text-cafe">
+            <span class="size-2 rounded-full bg-salvia"></span> Páginas web para restaurantes
+          </p>
+          <h1 class="mt-6 font-title text-[2.55rem] font-semibold leading-[1.04] tracking-tight sm:text-6xl lg:text-[4.1rem]">
+            Que tus clientes te pidan y te paguen <em>directo a ti</em>
+          </h1>
+          <p class="mt-6 max-w-xl text-lg leading-relaxed text-cafe">
+            Diseño la página web de tu restaurante con carta digital, carrito de compras y pago con Yape, Plin o tarjeta. Sin depender de apps de delivery.
+          </p>
+          <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <a href="#contacto" class="btn-primary">
+              <svg class="size-5" aria-hidden="true"><use href="#i-chat"/></svg> Pide tu diagnóstico gratis
+            </a>
+            <a href="#ejemplo" class="btn-secondary">Ver un ejemplo <svg class="size-4" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+          <p class="mt-3 text-sm text-cafe">15 minutos, sin compromiso.</p>
+          <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-3 border-t border-borde pt-6 text-sm font-medium">
+            <li class="flex items-center gap-2"><svg class="size-4 text-salvia" aria-hidden="true"><use href="#i-check"/></svg> Lista en máximo 7 días</li>
+            <li class="flex items-center gap-2"><svg class="size-4 text-salvia" aria-hidden="true"><use href="#i-check"/></svg> Editas tu carta tú mismo</li>
+            <li class="flex items-center gap-2"><svg class="size-4 text-salvia" aria-hidden="true"><use href="#i-check"/></svg> Revisiones incluidas</li>
+          </ul>
+        </div>
+
+        <!-- Celular con la carta de un restaurante de ejemplo -->
+        <div class="relative mx-auto w-full max-w-[330px]" aria-label="Ejemplo de carta digital en un celular" role="img">
+          <div aria-hidden="true" class="absolute inset-x-8 bottom-4 top-16 rounded-[3rem] bg-terracota/25 blur-3xl"></div>
+          <div class="relative rotate-[2deg] rounded-[2.7rem] bg-espresso p-2.5 shadow-calida">
+            <div class="overflow-hidden rounded-[2.2rem] bg-crema">
+              <div class="flex items-center justify-between px-6 pt-3 text-[11px] font-semibold">
+                <span>12:30</span><span class="h-5 w-20 rounded-full bg-espresso"></span><span>5G</span>
+              </div>
+              <div class="px-5 pt-5">
+                <div class="flex items-center gap-3">
+                  <span class="grid size-10 place-items-center rounded-xl bg-ambar font-title text-lg font-semibold text-espresso">F</span>
+                  <div>
+                    <p class="font-title text-lg font-semibold leading-tight">Fogón Criollo</p>
+                    <p class="text-xs font-medium text-salvia">● Abierto · delivery y recojo</p>
+                  </div>
+                </div>
+                <div class="mt-4 flex gap-2 text-xs font-medium">
+                  <span class="rounded-full bg-espresso px-3 py-1.5 text-crema">Fondos</span>
+                  <span class="rounded-full border border-borde bg-white px-3 py-1.5">Entradas</span>
+                  <span class="rounded-full border border-borde bg-white px-3 py-1.5">Bebidas</span>
+                </div>
+              </div>
+              <ul class="space-y-2.5 px-4 py-4">
+                <li class="flex items-center gap-3 rounded-2xl bg-white p-2.5 shadow-suave">
+                  <span class="plate size-14 shrink-0" style="--f1:#8B3F1A;--f2:#F2C14E"></span>
+                  <div class="min-w-0 flex-1"><p class="text-sm font-semibold">Lomo saltado</p><p class="text-xs text-cafe">Con papas fritas y arroz</p><p class="mt-0.5 text-sm font-semibold text-terracota">S/ 32.00</p></div>
+                  <span class="grid size-8 place-items-center rounded-full bg-salvia text-white"><svg class="size-4"><use href="#i-check"/></svg></span>
+                </li>
+                <li class="flex items-center gap-3 rounded-2xl bg-white p-2.5 shadow-suave">
+                  <span class="plate size-14 shrink-0" style="--f1:#F3EBD9;--f2:#E0702E"></span>
+                  <div class="min-w-0 flex-1"><p class="text-sm font-semibold">Ceviche clásico</p><p class="text-xs text-cafe">Pescado del día y camote</p><p class="mt-0.5 text-sm font-semibold text-terracota">S/ 35.00</p></div>
+                  <span class="grid size-8 place-items-center rounded-full bg-salvia text-white"><svg class="size-4"><use href="#i-check"/></svg></span>
+                </li>
+                <li class="flex items-center gap-3 rounded-2xl bg-white p-2.5 shadow-suave">
+                  <span class="plate size-14 shrink-0" style="--f1:#EDB93A;--f2:#FFFDF7"></span>
+                  <div class="min-w-0 flex-1"><p class="text-sm font-semibold">Ají de gallina</p><p class="text-xs text-cafe">Con arroz y huevo</p><p class="mt-0.5 text-sm font-semibold text-terracota">S/ 28.00</p></div>
+                  <span class="grid size-8 place-items-center rounded-full bg-terracota text-white"><svg class="size-4"><use href="#i-plus"/></svg></span>
+                </li>
+              </ul>
+              <div class="px-4 pb-6">
+                <div class="flex items-center justify-between rounded-2xl bg-terracota px-4 py-3.5 text-sm font-semibold text-white">
+                  <span class="flex items-center gap-2"><svg class="size-4"><use href="#i-bag"/></svg> Ver pedido · 2</span><span>S/ 67.00</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="absolute -left-3 -top-5 flex items-center gap-3 rounded-2xl border border-borde bg-white px-4 py-3 shadow-calida sm:-left-20">
+            <span class="grid size-9 place-items-center rounded-full bg-salvia-suave text-salvia"><svg class="size-5"><use href="#i-check"/></svg></span>
+            <span><span class="block text-sm font-semibold">Pago recibido</span><span class="block text-xs text-cafe">S/ 67.00 · Yape</span></span>
+          </div>
+          <div class="absolute -bottom-6 -right-3 rounded-2xl border border-borde bg-white px-4 py-3 shadow-calida sm:-right-16">
+            <span class="block text-xs font-semibold uppercase tracking-wide text-terracota">Nuevo pedido #128</span>
+            <span class="mt-1 block text-sm">Lomo saltado ×1 · Ceviche ×1</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 · ¿Te pasa esto? (dolor y aversión a la pérdida) -->
+    <section id="problema" class="bg-arena/60 px-4 py-20 md:px-8 md:py-28">
+      <div class="mx-auto max-w-6xl">
+        <div class="mx-auto max-w-2xl text-center">
+          <p class="eyebrow">El problema</p>
+          <h2 class="mt-4 font-title text-4xl font-semibold tracking-tight md:text-5xl">¿Te suena <em>familiar</em>?</h2>
+          <p class="mt-4 text-lg text-cafe">Muchos restaurantes con buena comida pierden ventas por cosas que tienen solución.</p>
+        </div>
+        <ul class="mt-14 grid gap-5 md:grid-cols-2">
+          <li class="card flex gap-5 p-6 md:p-7">
+            <span class="grid size-12 shrink-0 place-items-center rounded-2xl bg-terracota-suave text-terracota"><svg class="size-6"><use href="#i-search"/></svg></span>
+            <div><h3 class="text-lg font-semibold">Te buscan en Google y no apareces</h3><p class="mt-1.5 text-cafe">Y ese cliente termina pidiendo en el restaurante de al lado.</p></div>
+          </li>
+          <li class="card flex gap-5 p-6 md:p-7">
+            <span class="grid size-12 shrink-0 place-items-center rounded-2xl bg-terracota-suave text-terracota"><svg class="size-6"><use href="#i-photo"/></svg></span>
+            <div><h3 class="text-lg font-semibold">Tu carta es una foto en WhatsApp</h3><p class="mt-1.5 text-cafe">Y respondes precios uno por uno justo en la hora de más trabajo.</p></div>
+          </li>
+          <li class="card flex gap-5 p-6 md:p-7">
+            <span class="grid size-12 shrink-0 place-items-center rounded-2xl bg-terracota-suave text-terracota"><svg class="size-6"><use href="#i-chat"/></svg></span>
+            <div><h3 class="text-lg font-semibold">Los pedidos se pierden en el chat</h3><p class="mt-1.5 text-cafe">Entre audios, capturas y “ya te yapeo”, se escapan ventas.</p></div>
+          </li>
+          <li class="card flex gap-5 p-6 md:p-7">
+            <span class="grid size-12 shrink-0 place-items-center rounded-2xl bg-terracota-suave text-terracota"><svg class="size-6"><use href="#i-receipt"/></svg></span>
+            <div><h3 class="text-lg font-semibold">Las apps de delivery se quedan con una parte de cada venta</h3><p class="mt-1.5 text-cafe">Y el cliente termina siendo de la app, no tuyo.</p></div>
+          </li>
+        </ul>
+        <p class="mx-auto mt-12 max-w-2xl text-center font-title text-2xl leading-snug md:text-3xl">
+          Tu comida ya es buena. Lo que falta es una forma fácil de <em class="text-terracota">pedirla y pagarla</em>.
+        </p>
+      </div>
+    </section>
+
+    <!-- 3 · Qué obtienes (beneficios, no tecnología) -->
+    <section id="beneficios" class="px-4 py-20 md:px-8 md:py-28">
+      <div class="mx-auto max-w-6xl">
+        <div class="max-w-2xl">
+          <p class="eyebrow">Lo que obtienes</p>
+          <h2 class="mt-4 font-title text-4xl font-semibold tracking-tight md:text-5xl">Una web que vende por ti, <em>incluso cuando estás en la cocina</em></h2>
+        </div>
+        <ul class="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <li class="card p-7">
+            <span class="grid size-12 place-items-center rounded-2xl bg-arena text-terracota"><svg class="size-6"><use href="#i-book"/></svg></span>
+            <h3 class="mt-5 text-xl font-semibold">Tu carta, bonita y siempre al día</h3>
+            <p class="mt-2 text-cafe">Fotos, precios y descripciones que se ven perfectas en cualquier celular. Adiós a la foto borrosa.</p>
+          </li>
+          <li class="relative overflow-hidden rounded-3xl bg-terracota p-7 text-white shadow-calida">
+            <span class="grid size-12 place-items-center rounded-2xl bg-white/15"><svg class="size-6"><use href="#i-card"/></svg></span>
+            <h3 class="mt-5 text-xl font-semibold">Pedidos que llegan pagados</h3>
+            <p class="mt-2 text-white/85">Tus clientes arman su pedido y pagan con Yape, Plin o tarjeta. Tú solo preparas y despachas.</p>
+            <div class="mt-6 flex items-center justify-between rounded-2xl bg-white/12 px-4 py-3 text-sm ring-1 ring-white/20">
+              <span>Pedido #128 · S/ 67.00</span>
+              <span class="rounded-full bg-white px-2.5 py-0.5 text-xs font-semibold text-salvia">Pagado</span>
+            </div>
+          </li>
+          <li class="card p-7">
+            <span class="grid size-12 place-items-center rounded-2xl bg-arena text-terracota"><svg class="size-6"><use href="#i-edit"/></svg></span>
+            <h3 class="mt-5 text-xl font-semibold">Tú tienes el control</h3>
+            <p class="mt-2 text-cafe">Cambia platos, precios o el menú del día desde un panel sencillo, sin depender de nadie.</p>
+          </li>
+          <li class="card p-7">
+            <span class="grid size-12 place-items-center rounded-2xl bg-arena text-terracota"><svg class="size-6"><use href="#i-search"/></svg></span>
+            <h3 class="mt-5 text-xl font-semibold">Te encuentran en Google</h3>
+            <p class="mt-2 text-cafe">Preparada para aparecer cuando alguien busca dónde comer cerca de ti.</p>
+          </li>
+          <li class="card p-7">
+            <span class="grid size-12 place-items-center rounded-2xl bg-arena text-terracota"><svg class="size-6"><use href="#i-bolt"/></svg></span>
+            <h3 class="mt-5 text-xl font-semibold">Rápida en cualquier celular</h3>
+            <p class="mt-2 text-cafe">Si una web tarda en cargar, el cliente se va. La tuya abre rápido incluso con datos móviles.</p>
+          </li>
+          <li class="card p-7">
+            <span class="grid size-12 place-items-center rounded-2xl bg-arena text-terracota"><svg class="size-6"><use href="#i-heart"/></svg></span>
+            <h3 class="mt-5 text-xl font-semibold">No te dejo solo después</h3>
+            <p class="mt-2 text-cafe">Soporte después de publicar para ajustes y dudas <span class="tbd">durante X días</span>.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4 · Demo de restaurante (ver para creer) -->
+    <section id="ejemplo" class="overflow-hidden bg-arena/60 px-4 py-20 md:px-8 md:py-28">
+      <div class="mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-[.8fr_1.2fr]">
+        <div>
+          <p class="eyebrow">Ejemplo</p>
+          <h2 class="mt-4 font-title text-4xl font-semibold tracking-tight md:text-5xl">Así se vería <em>la web de tu restaurante</em></h2>
+          <p class="mt-5 text-lg text-cafe">Toca la carta, agrega platos al carrito y llega hasta el pago. Es un restaurante de demostración, pero funciona igual que uno real.</p>
+          <ol class="mt-8 space-y-4">
+            <li class="flex items-center gap-4"><span class="grid size-9 shrink-0 place-items-center rounded-full bg-white font-semibold text-terracota shadow-suave">1</span> Elige tus platos</li>
+            <li class="flex items-center gap-4"><span class="grid size-9 shrink-0 place-items-center rounded-full bg-white font-semibold text-terracota shadow-suave">2</span> Revisa tu pedido</li>
+            <li class="flex items-center gap-4"><span class="grid size-9 shrink-0 place-items-center rounded-full bg-white font-semibold text-terracota shadow-suave">3</span> Paga con Yape, Plin o tarjeta</li>
+          </ol>
+          <a href="#" class="btn-primary mt-9">Probar la demo <svg class="size-4" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <p class="mt-3 text-sm"><span class="tbd">Enlace cuando la demo esté lista</span></p>
+        </div>
+
+        <div class="relative pb-10 sm:pb-16" role="img" aria-label="Página de un restaurante de demostración en computadora y celular">
+          <span class="absolute -top-3 left-6 z-10 rounded-full bg-espresso px-3 py-1 text-xs font-semibold text-crema">Restaurante de demostración</span>
+          <div class="card overflow-hidden">
+            <div class="flex items-center gap-2 border-b border-borde bg-arena/70 px-4 py-2.5">
+              <span class="size-2.5 rounded-full bg-[#F87171]"></span><span class="size-2.5 rounded-full bg-ambar"></span><span class="size-2.5 rounded-full bg-salvia"></span>
+              <span class="mx-auto rounded-md bg-white px-3 py-1 text-xs text-cafe">turestaurante.pe</span>
+            </div>
+            <div class="flex items-center justify-between px-5 py-3">
+              <span class="font-title text-lg font-semibold">Fogón Criollo</span>
+              <span class="hidden gap-5 text-xs text-cafe sm:flex"><span>Carta</span><span>Nosotros</span><span>Ubicación</span></span>
+              <span class="relative grid size-9 place-items-center rounded-full bg-arena"><svg class="size-4"><use href="#i-bag"/></svg><span class="absolute -right-1 -top-1 grid size-4 place-items-center rounded-full bg-terracota text-[10px] font-bold text-white">2</span></span>
+            </div>
+            <div class="mx-4 rounded-2xl p-6 text-white sm:p-8" style="background: linear-gradient(120deg, #7C2D12, #C2410C 55%, #F59E0B)">
+              <p class="font-title text-2xl font-semibold leading-tight sm:text-3xl">Sabor criollo,<br>directo a tu mesa</p>
+              <span class="mt-4 inline-block rounded-full bg-white px-4 py-2 text-xs font-semibold text-terracota">Ver la carta</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3 p-4 sm:grid-cols-4">
+              <div class="rounded-2xl border border-borde p-3 text-center"><span class="plate mx-auto block size-16" style="--f1:#8B3F1A;--f2:#F2C14E"></span><p class="mt-2 text-xs font-semibold">Lomo saltado</p><p class="text-xs text-terracota">S/ 32</p></div>
+              <div class="rounded-2xl border border-borde p-3 text-center"><span class="plate mx-auto block size-16" style="--f1:#F3EBD9;--f2:#E0702E"></span><p class="mt-2 text-xs font-semibold">Ceviche</p><p class="text-xs text-terracota">S/ 35</p></div>
+              <div class="rounded-2xl border border-borde p-3 text-center"><span class="plate mx-auto block size-16" style="--f1:#EDB93A;--f2:#FFFDF7"></span><p class="mt-2 text-xs font-semibold">Ají de gallina</p><p class="text-xs text-terracota">S/ 28</p></div>
+              <div class="rounded-2xl border border-borde p-3 text-center"><span class="plate mx-auto block size-16" style="--f1:#5B2150;--f2:#9D4E8F"></span><p class="mt-2 text-xs font-semibold">Chicha morada</p><p class="text-xs text-terracota">S/ 8</p></div>
+            </div>
+          </div>
+
+          <!-- Celular con el pago -->
+          <div class="absolute -bottom-2 right-2 w-[58%] max-w-[210px] sm:w-[44%] rounded-[2rem] bg-espresso p-1.5 shadow-calida sm:right-[-4%]">
+            <div class="rounded-[1.6rem] bg-white p-3.5 sm:p-4">
+              <p class="font-title text-base font-semibold">Tu pedido</p>
+              <div class="mt-2 space-y-1.5 text-[11px] text-cafe sm:text-xs">
+                <p class="flex justify-between gap-2 whitespace-nowrap"><span>Lomo saltado ×1</span><span>S/ 32</span></p>
+                <p class="flex justify-between gap-2 whitespace-nowrap"><span>Ceviche ×1</span><span>S/ 35</span></p>
+              </div>
+              <p class="mt-2 flex justify-between border-t border-borde pt-2 text-xs font-semibold"><span>Total</span><span>S/ 67.00</span></p>
+              <p class="mt-3 text-[11px] font-medium text-cafe">Paga con</p>
+              <div class="mt-1.5 grid grid-cols-3 gap-1 text-center text-[10px] font-semibold sm:text-[11px]">
+                <span class="rounded-lg border-2 border-terracota bg-terracota-suave py-1.5">Yape</span>
+                <span class="rounded-lg border border-borde py-1.5">Plin</span>
+                <span class="rounded-lg border border-borde py-1.5">Tarjeta</span>
+              </div>
+              <span class="mt-3 block rounded-xl bg-terracota py-2 text-center text-xs font-semibold text-white">Pagar S/ 67.00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 · Caso real (prueba social) -->
+    <section id="caso" class="px-4 py-20 md:px-8 md:py-28">
+      <div class="mx-auto max-w-6xl">
+        <div class="max-w-2xl">
+          <p class="eyebrow">Proyecto real</p>
+          <h2 class="mt-4 font-title text-4xl font-semibold tracking-tight md:text-5xl">Ya en línea y <em>recibiendo contactos</em></h2>
+        </div>
+
+        <article class="card mt-12 grid overflow-hidden lg:grid-cols-2">
+          <div class="flex items-center bg-arena/70 px-6 pb-12 pt-6 sm:px-10 sm:pb-16 sm:pt-10">
+            <div class="relative w-full">
+              <div class="overflow-hidden rounded-xl border border-borde bg-white shadow-calida">
+                <div class="flex items-center gap-1.5 border-b border-borde px-3 py-2"><span class="size-2 rounded-full bg-[#F87171]"></span><span class="size-2 rounded-full bg-ambar"></span><span class="size-2 rounded-full bg-salvia"></span></div>
+                <img src="../public/assets/images/projects/gru-desktop-1280.webp" width="1280" height="800" alt="Página de inicio del sitio de El Mundo de Gru" class="block h-auto w-full">
+              </div>
+              <img src="../public/assets/images/projects/gru-mobile-420.webp" width="240" height="519" alt="" class="absolute -bottom-10 -right-2 w-[24%] max-w-[120px] rounded-2xl border-4 border-espresso shadow-calida sm:-right-4">
+            </div>
+          </div>
+          <div class="p-7 sm:p-10">
+            <p class="text-sm font-semibold text-terracota">Sitio web · Centro educativo</p>
+            <h3 class="mt-2 font-title text-3xl font-semibold">El Mundo de Gru</h3>
+            <p class="mt-4 text-cafe">No es un restaurante, pero el objetivo era el mismo: que los encuentren en Google y les escriban. Diseñé el sitio, lo preparé para Google, añadí un formulario de contacto y me encargué del dominio y la publicación.</p>
+            <dl class="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-3">
+              <div class="rounded-2xl bg-salvia-suave p-4"><dt class="sr-only">Calidad</dt><dd class="font-title text-2xl font-semibold text-salvia">99/100</dd><dd class="mt-1 text-xs text-cafe">en Lighthouse, la prueba de calidad web de Google</dd></div>
+              <div class="rounded-2xl bg-salvia-suave p-4"><dt class="sr-only">Resultado</dt><dd class="font-title text-lg font-semibold leading-tight text-salvia">Contactos reales</dd><dd class="mt-1 text-xs text-cafe">llegan desde su formulario web</dd></div>
+              <div class="rounded-2xl bg-salvia-suave p-4"><dt class="sr-only">Dispositivos</dt><dd class="font-title text-lg font-semibold leading-tight text-salvia">Se ve bien</dd><dd class="mt-1 text-xs text-cafe">en celular, tablet y computadora</dd></div>
+            </dl>
+            <figure class="mt-7 rounded-2xl border border-borde p-5">
+              <blockquote class="font-title text-lg italic leading-snug">“<span class="tbd">Testimonio del cliente: qué cambió desde que tiene su web</span>”</blockquote>
+              <figcaption class="mt-3 text-sm text-cafe"><span class="tbd">Nombre y cargo</span> · El Mundo de Gru</figcaption>
+            </figure>
+            <a href="https://www.nidomundodegru.com" target="_blank" rel="noopener noreferrer" class="btn-secondary mt-7">Ver el sitio en vivo <svg class="size-4" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6 · Sobre mí (borrador) -->
+    <section id="sobre-mi" class="bg-arena/60 px-4 py-20 md:px-8 md:py-28">
+      <div class="mx-auto grid max-w-5xl items-center gap-12 md:grid-cols-[.8fr_1.2fr]">
+        <div class="relative mx-auto w-full max-w-[320px]">
+          <div aria-hidden="true" class="absolute -inset-3 rotate-[-4deg] rounded-[2rem] bg-ambar/40"></div>
+          <img src="../public/assets/images/sebastian-480.webp" width="480" height="480" alt="Foto de Sebastián Vallejo" class="relative aspect-square w-full rounded-[2rem] object-cover shadow-calida">
+          <span class="absolute -bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-borde bg-white px-4 py-2 text-sm font-medium shadow-suave">Trato directo, sin intermediarios</span>
+        </div>
+        <div>
+          <p class="eyebrow">Sobre mí <span class="ml-2 rounded-full bg-ambar/25 px-2 py-0.5 text-[10px] tracking-normal text-[#92400E]">Borrador para que corrijas</span></p>
+          <h2 class="mt-4 font-title text-4xl font-semibold tracking-tight md:text-5xl">Hola, soy <em>Sebastián</em></h2>
+          <div class="mt-6 space-y-4 text-lg leading-relaxed text-cafe">
+            <p>Soy desarrollador web y creo páginas para restaurantes que quieren vender por internet sin depender de apps de delivery.</p>
+            <p>Trabajo por mi cuenta, así que hablas directamente conmigo de principio a fin. Te explico todo sin palabras técnicas y me encargo de la parte difícil, para que tú sigas enfocado en tu cocina.</p>
+            <p><span class="tbd">Opcional: por qué elegiste trabajar con restaurantes. Una historia corta y real genera mucha confianza.</span></p>
+          </div>
+          <p class="mt-6 font-title text-2xl italic text-terracota">Sebastián Vallejo</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 · Cómo trabajamos (reduce la incertidumbre) -->
+    <section id="proceso" class="px-4 py-20 md:px-8 md:py-28">
+      <div class="mx-auto max-w-6xl">
+        <div class="mx-auto max-w-2xl text-center">
+          <p class="eyebrow">Cómo trabajamos</p>
+          <h2 class="mt-4 font-title text-4xl font-semibold tracking-tight md:text-5xl">Tu web lista en <em>4 pasos simples</em></h2>
+        </div>
+        <ol class="relative mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+          <li class="card relative p-7">
+            <span class="block font-title text-5xl font-semibold text-terracota/25">01</span>
+            <span class="mt-2 inline-block rounded-full bg-salvia-suave px-3 py-1 text-xs font-semibold text-salvia">Gratis · 15 min</span>
+            <h3 class="mt-3 text-xl font-semibold">Diagnóstico</h3>
+            <p class="mt-2 text-cafe">Me cuentas cómo vendes hoy y te digo qué le conviene a tu restaurante. Sin compromiso.</p>
+          </li>
+          <li class="card relative p-7">
+            <span class="block font-title text-5xl font-semibold text-terracota/25">02</span>
+            <span class="mt-2 inline-block rounded-full bg-arena px-3 py-1 text-xs font-semibold text-cafe">A tu medida</span>
+            <h3 class="mt-3 text-xl font-semibold">Cotización</h3>
+            <p class="mt-2 text-cafe">Te envío una propuesta clara: qué incluye, cuánto cuesta y cuándo estará lista.</p>
+          </li>
+          <li class="card relative p-7">
+            <span class="block font-title text-5xl font-semibold text-terracota/25">03</span>
+            <span class="mt-2 inline-block rounded-full bg-arena px-3 py-1 text-xs font-semibold text-cafe"><span class="tbd">N</span> rondas de cambios</span>
+            <h3 class="mt-3 text-xl font-semibold">Diseño y revisiones</h3>
+            <p class="mt-2 text-cafe">Me envías tu carta y tus fotos. Te muestro el diseño y lo ajustamos a tu gusto.</p>
+          </li>
+          <li class="relative rounded-3xl bg-espresso p-7 text-crema shadow-calida">
+            <span class="block font-title text-5xl font-semibold text-ambar/50">04</span>
+            <span class="mt-2 inline-block rounded-full bg-white/10 px-3 py-1 text-xs font-semibold">Máximo 7 días</span>
+            <h3 class="mt-3 text-xl font-semibold">¡En línea!</h3>
+            <p class="mt-2 text-crema/80">Publico tu web, lista para recibir pedidos pagados, y te dejo el panel para editar tu carta.</p>
+          </li>
+        </ol>
+        <p class="mt-6 text-center text-sm text-cafe">Los 7 días cuentan desde que me envías tu carta y tus fotos.</p>
+      </div>
+    </section>
+
+    <!-- 8 · Qué incluye (en lugar de precios: solo cotización) -->
+    <section id="incluye" class="bg-arena/60 px-4 py-20 md:px-8 md:py-28">
+      <div class="mx-auto max-w-6xl">
+        <div class="max-w-2xl">
+          <p class="eyebrow">Qué incluye</p>
+          <h2 class="mt-4 font-title text-4xl font-semibold tracking-tight md:text-5xl">Todo lo que necesitas para <em>vender online</em></h2>
+        </div>
+        <div class="mt-12 grid gap-6 lg:grid-cols-[1.25fr_.75fr]">
+          <div class="card p-7 sm:p-10">
+            <ul class="grid gap-x-8 gap-y-4 sm:grid-cols-2">
+              <li class="flex gap-3"><svg class="mt-0.5 size-5 shrink-0 text-salvia"><use href="#i-check"/></svg> Diseño con el estilo de tu restaurante</li>
+              <li class="flex gap-3"><svg class="mt-0.5 size-5 shrink-0 text-salvia"><use href="#i-check"/></svg> Carta digital con fotos y precios</li>
+              <li class="flex gap-3"><svg class="mt-0.5 size-5 shrink-0 text-salvia"><use href="#i-check"/></svg> Carrito de compras</li>
+              <li class="flex gap-3"><svg class="mt-0.5 size-5 shrink-0 text-salvia"><use href="#i-check"/></svg> Pago online con Yape, Plin o tarjeta</li>
+              <li class="flex gap-3"><svg class="mt-0.5 size-5 shrink-0 text-salvia"><use href="#i-check"/></svg> Panel para editar tu carta</li>
+              <li class="flex gap-3"><svg class="mt-0.5 size-5 shrink-0 text-salvia"><use href="#i-check"/></svg> Adaptada a celular, tablet y computadora</li>
+              <li class="flex gap-3"><svg class="mt-0.5 size-5 shrink-0 text-salvia"><use href="#i-check"/></svg> Preparada para aparecer en Google</li>
+              <li class="flex gap-3"><svg class="mt-0.5 size-5 shrink-0 text-salvia"><use href="#i-check"/></svg> Configuración del dominio y publicación</li>
+              <li class="flex gap-3"><svg class="mt-0.5 size-5 shrink-0 text-salvia"><use href="#i-check"/></svg> <span><span class="tbd">N</span> rondas de revisiones</span></li>
+              <li class="flex gap-3"><svg class="mt-0.5 size-5 shrink-0 text-salvia"><use href="#i-check"/></svg> Soporte después de publicar</li>
+            </ul>
+            <p class="mt-8 rounded-2xl bg-arena/70 p-4 text-sm text-cafe">
+              <strong class="text-espresso">No incluido:</strong> el dominio y el hosting se pagan aparte <span class="tbd">aprox. S/ X al año</span>. Yo me encargo de configurarlos.
+            </p>
+          </div>
+          <div class="flex flex-col justify-between rounded-3xl bg-terracota p-8 text-white shadow-calida sm:p-10">
+            <div>
+              <h3 class="font-title text-3xl font-semibold">¿Cuánto cuesta?</h3>
+              <p class="mt-4 text-white/85">Cada restaurante es distinto. Después del diagnóstico gratis te envío una cotización clara, con todo detallado.</p>
+            </div>
+            <a href="#contacto" class="mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 font-semibold text-terracota transition hover:bg-crema">
+              Pedir mi cotización <svg class="size-4" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9 · Preguntas frecuentes (objeciones) -->
+    <section id="preguntas" class="px-4 py-20 md:px-8 md:py-28">
+      <div class="mx-auto max-w-3xl">
+        <div class="text-center">
+          <p class="eyebrow">Preguntas frecuentes</p>
+          <h2 class="mt-4 font-title text-4xl font-semibold tracking-tight md:text-5xl">Lo que <em>suelen preguntarme</em></h2>
+        </div>
+        <div class="mt-12 space-y-3">
+          <details class="card group px-6 py-5" open>
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">¿Cuánto cuesta mi página?<span class="chev grid size-7 shrink-0 place-items-center rounded-full bg-arena text-terracota transition"><svg class="size-4"><use href="#i-plus"/></svg></span></summary>
+            <p class="mt-3 text-cafe">Depende de lo que necesite tu restaurante. Después del diagnóstico gratis de 15 minutos te envío una cotización con todo detallado.</p>
+          </details>
+          <details class="card group px-6 py-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">¿En cuánto tiempo estará lista?<span class="chev grid size-7 shrink-0 place-items-center rounded-full bg-arena text-terracota transition"><svg class="size-4"><use href="#i-plus"/></svg></span></summary>
+            <p class="mt-3 text-cafe">En máximo 7 días desde que me envías tu carta y tus fotos.</p>
+          </details>
+          <details class="card group px-6 py-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">No sé nada de tecnología, ¿igual puedo tener mi web?<span class="chev grid size-7 shrink-0 place-items-center rounded-full bg-arena text-terracota transition"><svg class="size-4"><use href="#i-plus"/></svg></span></summary>
+            <p class="mt-3 text-cafe">Claro. Yo me encargo de toda la parte técnica. Tú solo me envías tu carta y tus fotos, y revisas el diseño.</p>
+          </details>
+          <details class="card group px-6 py-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">¿Cómo recibo los pedidos y el dinero?<span class="chev grid size-7 shrink-0 place-items-center rounded-full bg-arena text-terracota transition"><svg class="size-4"><use href="#i-plus"/></svg></span></summary>
+            <p class="mt-3 text-cafe">Tus clientes pagan en la web con Yape, Plin o tarjeta, y tú recibes el pedido ya pagado <span class="tbd">por correo, WhatsApp o en tu panel</span>.</p>
+          </details>
+          <details class="card group px-6 py-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">¿Puedo cambiar platos y precios yo mismo?<span class="chev grid size-7 shrink-0 place-items-center rounded-full bg-arena text-terracota transition"><svg class="size-4"><use href="#i-plus"/></svg></span></summary>
+            <p class="mt-3 text-cafe">Sí. Tu web incluye un panel sencillo para editar tu carta cuando quieras, sin depender de mí.</p>
+          </details>
+          <details class="card group px-6 py-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">¿Tengo que hacer algún pago mensual o anual?<span class="chev grid size-7 shrink-0 place-items-center rounded-full bg-arena text-terracota transition"><svg class="size-4"><use href="#i-plus"/></svg></span></summary>
+            <p class="mt-3 text-cafe">El dominio y el hosting se pagan aparte <span class="tbd">aprox. S/ X al año</span>. Además, los servicios de pago online suelen cobrar una pequeña comisión por venta <span class="tbd">confirmar cuál usas</span>. Te lo explico todo antes de empezar, sin sorpresas.</p>
+          </details>
+          <details class="card group px-6 py-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">¿Qué pasa si no me gusta el diseño?<span class="chev grid size-7 shrink-0 place-items-center rounded-full bg-arena text-terracota transition"><svg class="size-4"><use href="#i-plus"/></svg></span></summary>
+            <p class="mt-3 text-cafe">Incluye <span class="tbd">N</span> rondas de revisiones para ajustarlo a tu gusto antes de publicar.</p>
+          </details>
+          <details class="card group px-6 py-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">Ya estoy en apps de delivery, ¿igual me sirve?<span class="chev grid size-7 shrink-0 place-items-center rounded-full bg-arena text-terracota transition"><svg class="size-4"><use href="#i-plus"/></svg></span></summary>
+            <p class="mt-3 text-cafe">Sí. Puedes seguir en ellas y sumar tu web como canal propio: los pedidos que llegan por ahí no pagan comisión a ninguna app, y el cliente queda contigo.</p>
+          </details>
+          <details class="card group px-6 py-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">¿Qué pasa después de publicar?<span class="chev grid size-7 shrink-0 place-items-center rounded-full bg-arena text-terracota transition"><svg class="size-4"><use href="#i-plus"/></svg></span></summary>
+            <p class="mt-3 text-cafe">Sigo disponible para ajustes y dudas <span class="tbd">durante X días</span>.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 · Llamada final con selector (micro-compromiso) -->
+    <section id="contacto" class="px-4 pb-24 md:px-8 md:pb-32">
+      <div class="relative mx-auto max-w-5xl overflow-hidden rounded-[2.5rem] bg-espresso px-6 py-14 text-center text-crema shadow-calida sm:px-12 md:py-20">
+        <div aria-hidden="true" class="pointer-events-none absolute -top-32 left-1/2 size-[520px] -translate-x-1/2 rounded-full" style="background: radial-gradient(circle, rgba(245,158,11,.28), transparent 65%)"></div>
+        <div class="relative">
+          <h2 class="mx-auto max-w-3xl font-title text-4xl font-semibold leading-tight tracking-tight md:text-6xl">Tu próximo pedido puede llegar <em>desde tu propia web</em></h2>
+          <p class="mx-auto mt-5 max-w-xl text-lg text-crema/80">Cuéntame en qué situación estás y empezamos con un diagnóstico gratis de 15 minutos.</p>
+
+          <fieldset class="mt-10">
+            <legend class="mx-auto text-sm font-semibold uppercase tracking-wider text-crema/70">¿En qué situación estás?</legend>
+            <div class="mt-4 flex flex-col justify-center gap-3 sm:flex-row sm:flex-wrap">
+              <button type="button" class="situacion rounded-full border border-white/25 px-5 py-3 text-sm font-medium transition hover:border-white/60" aria-pressed="true" data-msg="Hola Sebastián, tengo un restaurante sin página web y quiero el diagnóstico gratis.">Aún no tengo página web</button>
+              <button type="button" class="situacion rounded-full border border-white/25 px-5 py-3 text-sm font-medium transition hover:border-white/60" aria-pressed="false" data-msg="Hola Sebastián, mi restaurante ya tiene web pero no recibe pedidos online. Quiero el diagnóstico gratis.">Tengo web, pero sin pedidos online</button>
+              <button type="button" class="situacion rounded-full border border-white/25 px-5 py-3 text-sm font-medium transition hover:border-white/60" aria-pressed="false" data-msg="Hola Sebastián, quiero renovar la web de mi restaurante. ¿Me ayudas con el diagnóstico gratis?">Quiero renovar mi web</button>
+            </div>
+          </fieldset>
+
+          <a id="cta-final" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary mt-10 sm:text-lg">
+            <svg class="size-5" aria-hidden="true"><use href="#i-chat"/></svg> Pedir mi diagnóstico gratis
+          </a>
+          <p class="mt-4 text-sm text-crema/70">Sin compromiso · Te respondo yo personalmente</p>
+          <p class="mt-6 text-sm text-crema/70">¿Prefieres correo? <a class="font-medium text-crema underline decoration-ambar underline-offset-4" href="mailto:sebasvallejo@gmail.com">sebasvallejo@gmail.com</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 11 · Pie de página -->
+  <footer class="border-t border-borde px-4 py-10 md:px-8">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 text-sm text-cafe sm:flex-row">
+      <p><span class="font-title font-semibold text-espresso">Sebastián Vallejo</span> · Páginas web para restaurantes</p>
+      <p>© 2026 · <a href="#inicio" class="hover:text-terracota">Volver arriba</a></p>
+    </div>
+  </footer>
+
+  <!-- Botón fijo en celular -->
+  <div class="fixed inset-x-0 bottom-0 z-50 border-t border-borde bg-crema/95 p-3 backdrop-blur md:hidden">
+    <a href="#contacto" class="btn-primary w-full !py-3.5">
+      <svg class="size-5" aria-hidden="true"><use href="#i-chat"/></svg> Diagnóstico gratis por WhatsApp
+    </a>
+  </div>
+
+  <script>
+    // El botón final abre WhatsApp con un mensaje distinto según la situación elegida.
+    const PHONE = '51997639634';
+    const cta = document.getElementById('cta-final');
+    const options = document.querySelectorAll('.situacion');
+    const update = (button) => {
+      options.forEach((o) => o.setAttribute('aria-pressed', String(o === button)));
+      cta.href = `https://wa.me/${PHONE}?text=${encodeURIComponent(button.dataset.msg)}`;
+    };
+    options.forEach((o) => o.addEventListener('click', () => update(o)));
+    update(options[0]);
+  </script>
+</body>
+</html>

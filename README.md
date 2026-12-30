@@ -1,69 +1,64 @@
-# React + TypeScript + Vite
+# Portafolio · Sebastián Vallejo Bezzubikoff
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Página para dueños de restaurantes: webs con carta digital, carrito de compras y pago online. Su único objetivo es que el visitante escriba por WhatsApp para pedir el diagnóstico gratis.
 
-Currently, two official plugins are available:
+## Tecnologías
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- React 19 + TypeScript
+- Vite 6
+- Tailwind CSS 3, con la paleta "Terracota" definida en `tailwind.config.ts`
+- Motion para las animaciones al hacer scroll, cargado de forma diferida con `LazyMotion`
+- react-icons
+- Fuentes autoalojadas con Fontsource: Fraunces para los títulos e Inter para el texto
 
-## Expanding the ESLint configuration
+## Scripts
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev      # servidor de desarrollo
+npm run build    # typecheck + build de producción en dist/
+npm run preview  # sirve dist/ localmente
+npm run lint
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Dónde se editan los textos
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Todo el contenido está en `src/data/`, así que puedes cambiarlo sin tocar los componentes:
 
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- `offer.data.ts`: datos de tu oferta (medios de pago, plazo, duración del diagnóstico). Los campos en `null` todavía no están confirmados y la web muestra un texto genérico hasta que les pongas un valor:
+  - `revisionRounds`: rondas de revisiones, por ejemplo `2`.
+  - `supportPeriod`: duración del soporte, por ejemplo `'30 días'`.
+  - `domainHostingCost`: costo aproximado de dominio y hosting, por ejemplo `'unos S/ 150 al año'`.
+- `content.data.ts`: problemas, beneficios, pasos, lo que incluye, preguntas frecuentes y opciones del selector final.
+- `contact.data.ts`: número de WhatsApp, correo y mensajes que llegan ya escritos.
+- `project.data.ts`: caso de El Mundo de Gru. Si consigues un testimonio, descomenta `testimonial` y aparecerá en la página.
+- `demo.data.ts`: restaurante de ejemplo. Cuando la demo esté publicada, pon su dirección en `url` y aparecerá el botón "Probar la demo".
+
+El texto de "Sobre mí" está en `src/sections/about/index.tsx`.
+
+## Estructura
+
 ```
+src/
+  animations/   variantes de Motion
+  components/   menú, botón fijo de WhatsApp en celular, cabecera de sección,
+                ilustraciones del Hero y de la demo
+    ui/         botones, marco de navegador, plato ilustrado, barra de progreso
+  data/         contenido editable
+  hooks/        sección activa, scroll
+  sections/     hero, problema, beneficios, ejemplo, caso real, sobre mí,
+                proceso, qué incluye, preguntas, contacto, footer
+public/
+  assets/images/            foto de Sebastián en WebP (320/480 px)
+  assets/images/projects/   capturas de El Mundo de Gru (escritorio y móvil)
+  favicon.svg
+docs/
+  maqueta.html              maqueta de diseño aprobada (se ve con la configuración
+                            "maqueta" de .claude/launch.json; no forma parte del build)
+```
+
+## Animaciones
+
+- La portada usa animaciones CSS para no esperar a que cargue JavaScript.
+- El resto de secciones aparecen suavemente al entrar en pantalla, una sola vez.
+- Todas respetan `prefers-reduced-motion`: con movimiento reducido se muestra el estado final.

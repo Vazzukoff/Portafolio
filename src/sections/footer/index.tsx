@@ -1,13 +1,16 @@
-import { FaHeart } from "react-icons/fa";
-
 export default function Footer() {
   return (
-    <footer className="bg-black/40 backdrop-blur-sm border-t border-white/30 py-8">
-      <div className="max-w-screen-xl mx-auto px-4 flex flex-col items-center gap-3 text-sm">
-        <p className="flex items-center gap-2 text-white/70 font-light tracking-wide">
-          Made with <FaHeart className="text-emerald-400 animate-pulse" /> using React
+    <footer className="border-t border-borde px-4 pb-28 pt-10 md:px-8 md:pb-10">
+      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 text-center text-sm text-cafe sm:flex-row sm:text-left">
+        <p>
+          <span className="font-title font-semibold text-espresso">Sebastián Vallejo</span> · Páginas web para restaurantes
         </p>
-        <p className="text-white/60 font-light">© 2025 Sebastián Vallejo Bezzubikoff</p>
+        <p>
+          © {new Date().getFullYear()} ·{' '}
+          <a href="#inicio" className="rounded transition-colors hover:text-terracota">
+            Volver arriba
+          </a>
+        </p>
       </div>
     </footer>
   );
